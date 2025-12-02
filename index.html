@@ -1,0 +1,706 @@
+```html
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --pink: #fbb6ce;
+  --pink-dark: #e56a91;
+  --green: #84e1b1;
+  --white: #fff;
+  --gray: #f7f7fa;
+  --text: #222;
+  --shadow: 0 8px 32px rgba(73,25,63,0.08);
+  --radius: 22px;
+  --transition: all 0.2s cubic-bezier(.42,0,.58,1);
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+a { color: var(--pink-dark); text-decoration: none; transition: color .18s; }
+a:hover { color: var(--green); }
+
+section {
+  padding: 56px 0;
+}
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+  min-height: 84vh;
+  justify-content: space-between;
+}
+.hero-text {
+  flex: 1 1 340px;
+  max-width: 540px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 3rem;
+  background: linear-gradient(94deg, var(--pink-dark), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 18px;
+  line-height: 1.09;
+}
+.hero-desc {
+  font-size: 1.25rem;
+  margin-bottom: 32px;
+  color: #5a5761;
+}
+.hero-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.badge {
+  background: var(--pink);
+  color: var(--white);
+  padding: 6px 18px;
+  border-radius: 32px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  letter-spacing: 0.01em;
+}
+.badge.green {
+  background: var(--green);
+  color: #04634a;
+}
+.cta-btn {
+  appearance: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.18rem;
+  font-weight: 600;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: linear-gradient(92deg, var(--pink-dark) 60%, var(--green) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 10px;
+}
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 36px rgba(73,25,63,0.14);
+}
+
+.hero-img {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+}
+.hero-img img {
+  width: 390px;
+  max-width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+    gap: 32px;
+    min-height: unset;
+    padding-top: 48px;
+  }
+  .hero-img img {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+/* BENEFICIOS */
+.benefits {
+  background: var(--gray);
+  padding-bottom: 44px;
+}
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 36px;
+  margin-top: 32px;
+}
+.benefit-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 26px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 220px;
+  transition: var(--transition);
+}
+.benefit-card:hover {
+  box-shadow: 0 14px 38px rgba(73,25,63,0.13);
+  transform: translateY(-5px) scale(1.01);
+}
+.benefit-icon {
+  font-size: 2.3rem;
+  margin-bottom: 17px;
+  color: var(--pink-dark);
+}
+.benefit-title {
+  font-weight: 600;
+  font-size: 1.16rem;
+  margin-bottom: 9px;
+}
+.benefit-desc {
+  color: #6e6d74;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 650px) {
+  .benefit-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* SERVICIOS */
+.services {
+  padding-top: 0;
+}
+.services-title {
+  font-size: 2.1rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 22px;
+  text-align: center;
+  color: var(--pink-dark);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+}
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 26px 32px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  transition: box-shadow .20s;
+  position: relative;
+}
+.service-card .service-icon {
+  width: 48px; height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(45deg, var(--pink-dark), var(--green));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  color: var(--white);
+  margin-bottom: 9px;
+}
+.service-title {
+  font-weight: 700;
+  font-size: 1.16rem;
+  color: var(--text);
+}
+.service-desc {
+  color: #595958;
+  font-size: 1rem;
+}
+
+/* GALERÍA MODERNA */
+.gallery {
+  padding-top: 0;
+  padding-bottom: 30px;
+}
+.gallery-title {
+  font-size: 2.1rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  margin-bottom: 16px;
+  text-align: center;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px,1fr));
+  gap: 18px;
+}
+.gallery-grid img {
+  --img-rad: 18px;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--img-rad);
+  box-shadow: 0 3px 19px 0 rgba(73,25,63,0.09);
+  transition: transform .18s;
+  background: #eee;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05) translateY(-4px);
+}
+
+/* QUIÉN ES ELI */
+.about {
+  background: var(--gray);
+  padding-top: 40px;
+  padding-bottom: 45px;
+}
+.about-flex {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .about-flex { flex-direction: column; gap: 26px;}
+}
+.about-img {
+  flex-shrink: 0;
+  width: 175px; height: 175px;
+  border-radius: 48% 52% 54% 46% / 61% 62% 38% 39%;
+  overflow: hidden;
+  box-shadow: 0 4px 32px 0 rgba(73,25,63,0.13);
+  background: #fafbfd;
+}
+.about-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.about-info {
+  flex: 1;
+  min-width: 240px;
+}
+.about-title {
+  font-size: 1.6rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 7px;
+  color: var(--pink-dark);
+}
+.about-desc {
+  font-size: 1.09rem;
+  color: #5a5760;
+  margin-bottom: 9px;
+}
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 2px;
+  color: #676872;
+  font-size: 1.01rem;
+}
+.about-list li {
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 1.18em;
+}
+.about-list li::before {
+  content: "•";
+  color: var(--green);
+  position: absolute;
+  left: 0;
+}
+
+/* TESTIMONIOS */
+.testimonials {
+  padding: 54px 0 32px 0;
+}
+.testimonials-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--pink-dark);
+  font-size: 2.04rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 27px;
+  margin: 0 0 18px 0;
+}
+.testi-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 22px 22px 32px;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  position: relative;
+}
+.testi-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 3px;
+  background: #f7d2df;
+}
+.testi-text {
+  font-size: 1.04rem;
+  color: #504e52;
+  margin-bottom: 5px;
+}
+.testi-name {
+  font-weight: 600;
+  color: var(--pink-dark);
+  font-size: 1rem;
+  margin-bottom: 1px;
+}
+.testi-age {
+  color: #a489a5;
+  font-size: .95rem;
+}
+
+/* PASOS */
+.steps {
+  background: var(--gray);
+  padding: 52px 0 46px 0;
+}
+.steps-title {
+  font-size: 2rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  text-align: center;
+  margin-bottom: 33px;
+}
+.steps-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  justify-content: center;
+}
+.step-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 26px 18px 26px;
+  min-width: 250px;
+  max-width: 340px;
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.step-icon {
+  font-size: 1.9rem;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.step-title {
+  font-weight: 700;
+  color: var(--pink-dark);
+  font-size: 1.09rem;
+  margin-bottom: 3px;
+}
+.step-desc {
+  font-size: 1rem;
+  color: #62658a;
+}
+
+/* CÓMO LLEGAR / AGENDAR */
+.location-contact {
+  padding: 56px 0;
+}
+.loc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.loc-map {
+  min-width: 300px;
+  flex: 1 1 320px;
+  max-width: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  min-height: 270px;
+}
+.loc-info {
+  flex: 1 1 240px;
+  min-width: 230px;
+  max-width: 370px;
+}
+.loc-title {
+  font-size: 1.27rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--pink-dark);
+  font-weight: 700;
+  margin-bottom: 11px;
+}
+.loc-desc {
+  color: #575a64;
+  margin-bottom: 22px;
+  font-size: 1.03rem;
+}
+.loc-cta {
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  border-radius: 99px;
+  background: linear-gradient(85deg, var(--green), var(--pink-dark));
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  margin-top: 8px;
+  display: inline-block;
+}
+.loc-cta:hover {
+  transform: scale(1.04) translateY(-2px);
+}
+
+@media (max-width: 800px) {
+  .loc-grid { flex-direction: column; gap: 24px;}
+  .loc-map { min-width: 220px; min-height: 180px;}
+}
+
+/* FOOTER */
+.footer {
+  background: #faf7fa;
+  color: #948097;
+  text-align: center;
+  font-size: .98rem;
+  padding: 36px 0 17px 0;
+  border-top: 1.5px solid #f1e6f2;
+  margin-top: 44px;
+  letter-spacing: .03em;
+}
+.footer strong { color: var(--pink-dark); }
+.footer a { color: var(--green);}
+</style>
+
+<!-- HERO HOME -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badges">
+      <span class="badge">Arwen Belleza · +10 años</span>
+      <span class="badge green">Especialista: 3ª Edad</span>
+    </div>
+    <h1 class="hero-title">La belleza es salud</h1>
+    <p class="hero-desc">
+      Centro boutique en Villa Cabrera con enfoque integral en bienestar y estética para personas adultas y de tercera edad. Experiencia personalizada, aparatología avanzada y cuidado humano.
+    </p>
+    <button class="cta-btn" onclick="window.location='#agendar'">Agendar cita</button>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="Centro Estético Arwen" />
+  </div>
+</section>
+
+<!-- BENEFICIOS / DIFERENCIAL -->
+<section class="benefits">
+  <div class="container">
+    <h2 style="font-size:1.8rem;font-family:'Playfair Display',serif;color:var(--green);text-align:center;margin-bottom:18px;">¿Por qué elegirnos?</h2>
+    <div class="benefit-list">
+      <div class="benefit-card">
+        <div class="benefit-icon">🌸</div>
+        <div class="benefit-title">Especialistas en tercera edad</div>
+        <div class="benefit-desc">
+          Protocolos adaptados para cuidado facial, corporal y bienestar específicamente en adultos mayores.
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💚</div>
+        <div class="benefit-title">Calidez humana y acompañamiento</div>
+        <div class="benefit-desc">
+          Trato profesional y cercano, siempre atendido por Eli, con visión integradora y pasión por el arte de cuidar.
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Tecnología segura & efectiva</div>
+        <div class="benefit-desc">
+          Aparatología como luz pulsada, radiofrecuencia y multicavitación, adaptadas con protocolos seguros.
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🧘‍♀️</div>
+        <div class="benefit-title">Bienestar integral</div>
+        <div class="benefit-desc">
+          Masajes relajantes o modeladores, depilación definitiva y técnicas manuales para salud y belleza.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS / TRATAMIENTOS -->
+<section class="services" id="tratamientos">
+  <div class="container">
+    <h2 class="services-title">Tratamientos pensados para cada etapa</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="service-icon">🌿</span>
+        <div class="service-title">Estética facial</div>
+        <div class="service-desc">Limpiezas profundas, hidrataciones y rejuvenecimiento facial orientados a piel madura y sensible. Piel más luminosa y saludable.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💆‍♀️</span>
+        <div class="service-title">Estética corporal</div>
+        <div class="service-desc">Tratamientos anticelulitis, modelado y tonificación corporal. Combinamos aparatología y técnicas manuales, cuidando la movilidad y seguridad.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔆</span>
+        <div class="service-title">Depilación definitiva</div>
+        <div class="service-desc">Luz Pulsada Intensa (IPL) ajustada para comfort y resultados en todo tipo de piel, incluyendo pieles sensibles.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👐</span>
+        <div class="service-title">Masajes</div>
+        <div class="service-desc">Relajantes, modeladores o descontracturantes, adecuados a cada edad y estado físico, para liberar tensiones y mejorar la circulación.</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🩺</span>
+        <div class="service-title">Evaluación personalizada</div>
+        <div class="service-desc">Cada tratamiento inicia con una evaluación profesional para personalizar el enfoque y maximizar el bienestar del paciente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA MODERNA (LOCAL / ESPACIO) -->
+<section class="gallery">
+  <div class="container">
+    <h2 class="gallery-title">Espacio Arwen</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Recepción Centro Arwen" />
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Sala de tratamiento sofisticada" />
+      <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="Lugar relajante" />
+      <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=600&q=80" alt="Espacio de descanso" />
+    </div>
+  </div>
+</section>
+
+<!-- QUIEN ES ELI -->
+<section class="about" id="eli">
+  <div class="container">
+    <div class="about-flex">
+      <div class="about-img">
+        <img src="https://images.pexels.com/photos/3771810/pexels-photo-3771810.jpeg?auto=compress&w=400&q=80" alt="Eli - Arwen Belleza" />
+      </div>
+      <div class="about-info">
+        <h3 class="about-title">Eli - Especialista en belleza y salud</h3>
+        <div class="about-desc">
+          Más de 10 años transformando el bienestar de Villa Cabrera.<br>
+          Amante del baile y las artes, fusiona sensibilidad artística con técnicas de vanguardia. Su diferencial: atención personalizada a adultos mayores y una mirada integral de la estética.
+        </div>
+        <ul class="about-list">
+          <li>Formación continua en tecnologías estéticas.</li>
+          <li>Atención empática y profesional.</li>
+          <li>Cada sesión es un espacio de confianza y cuidado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="testimonials-title">Testimonios</h2>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Cliente 1">
+        <div>
+          <div class="testi-text">Me sentí contenida y segura en cada sesión. Gracias Eli por tu calidez, paciencia y profesionalismo. Los resultados en mi piel son reales.</div>
+          <div class="testi-name">Norma S.</div>
+          <div class="testi-age">67 años</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <img class="testi-avatar" src="https://randomuser.me/api/portraits/men/34.jpg" alt="Cliente 2">
+        <div>
+          <div class="testi-text">Excelente atención y tecnología moderna, ¡pero lo mejor es la empatía y el trato humano que brinda Eli!</div>
+          <div class="testi-name">Juan C.</div>
+          <div class="testi-age">73 años</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <img class="testi-avatar" src="https://randomuser.me/api/portraits/women/51.jpg" alt="Cliente 3">
+        <div>
+          <div class="testi-text">Los masajes me cambiaron la calidad de vida. Eli siempre atenta a cada necesidad. ¡Super recomendable!</div>
+          <div class="testi-name">Marta R.</div>
+          <div class="testi-age">62 años</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASOS PARA EL LOGRO DE RESULTADOS -->
+<section class="steps" id="agendar">
+  <div class="container">
+    <h2 class="steps-title">Cómo empezar tu transformación</h2>
+    <div class="steps-flow">
+      <div class="step-card">
+        <span class="step-icon">📅</span>
+        <div class="step-title">1. Agenda tu cita</div>
+        <div class="step-desc">Contacta para reservar tu espacio vía WhatsApp o llamada.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">🔍</span>
+        <div class="step-title">2. Evaluación profesional</div>
+        <div class="step-desc">Entrevista inicial y diagnóstico para definir el tratamiento más pertinente para tu salud y bienestar.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">💆</span>
+        <div class="step-title">3. Comienza tu plan personalizado</div>
+        <div class="step-desc">Disfrutá tu sesión, con acompañamiento constante, cuidando cada detalle para resultados visibles y bienestar duradero.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO LLEGAR Y AGENDAR -->
+<section class="location-contact">
+  <div class="container">
+    <div class="loc-grid">
+      <div class="loc-map">
+        <!-- Puedes reemplazar el iframe por uno específico si lo prefieres -->
+        <iframe src="https://www.google.com/maps?q=Villa+Cabrera,+Córdoba,+Argentina&output=embed" frameborder="0" style="width:100%;height:100%;border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Mapa"></iframe>
+      </div>
+      <div class="loc-info">
+        <div class="loc-title">Visítanos en Villa Cabrera</div>
+        <div class="loc-desc">
+          Atendemos con cita previa en nuestro centro cálido y privado.<br>
+          <br>
+          <b>Horarios:</b> Lunes a Viernes 10 a 18 hs.<br>
+          <b>WhatsApp:</b> <a href="https://wa.me/549XXXXXXXXXX">Enviar mensaje</a><br>
+          <b>Email:</b> <a href="mailto:elibel@arwen.com">elibel@arwen.com</a>
+        </div>
+        <a href="https://wa.me/549XXXXXXXXXX" class="loc-cta">Agendar ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; 2024 <strong>Arwen Belleza</strong> · Villa Cabrera · Eli especialista en estética y bienestar.<br>
+  “La belleza es salud”
+</footer>
+```
